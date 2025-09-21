@@ -15,6 +15,15 @@ class Student:
         else:
             return 'Ошибка'
 
+    def __str__(self):
+        return (f"Имя: {self.name} \n"
+                f"Фамилия: {self.surname} \n"
+                f"Средняя оценка за домашние задания: \n"
+                f"Курсы в процессе изучения: {self.courses_in_progress}\n"
+                f"Завершенные курсы: {self.finished_courses}")
+
+
+
 class Mentor:
     def __init__(self, name, surname):
         self.name = name
@@ -23,10 +32,15 @@ class Mentor:
 
 
 
+
 class Lecturer(Mentor):
     def __init__(self, name, surname):
         super().__init__(name, surname)
         self.grades = {}
+    def __str__(self):
+        return (f"Имя: {self.name} \n"
+                f"Фамилия: {self.surname} \n"
+                f"Средняя оценка за лекции: ")
 
 
 class Reviewer(Mentor):
@@ -38,6 +52,10 @@ class Reviewer(Mentor):
                 student.grades[course] = [grade]
         else:
             return 'Ошибка'
+
+    def __str__(self):
+        return (f"Имя: {self.name} \n"
+                f"Фамилия: {self.surname} \n")
 
 lecturer = Lecturer('Иван', 'Иванов')
 reviewer = Reviewer('Пётр', 'Петров')
